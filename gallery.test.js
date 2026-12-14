@@ -6,8 +6,16 @@ const vm = require('node:vm');
 const read = file => readFileSync('docs/' + file, 'utf8');
 const frames = vm.runInNewContext(read('frames.js') + '\nframes');
 
+test('the homepage opens the diptych and keeps both direct links', () => {
+    const home = read('index.html');
+    assert.equal(home, read('diptych.html'));
+    assert.equal(home.match(/class="voyager-image"/g).length, 2);
+    assert.match(home, /src="diptych.js"/);
+    assert.match(read('single.html'), /id="voyager-image"/);
+});
+
 test('both views use the original icons and local player, with no gallery toolbar', () => {
-    for (const page of ['index.html', 'diptych.html']) {
+    for (const page of ['index.html', 'single.html']) {
         const html = read(page);
         for (const asset of ['pulsar.svg', 'record.svg', 'player.js', 'frames.js']) {
             assert.ok(html.includes(asset));

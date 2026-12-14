@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Voyager Images</title>
+    <title>Voyager Images - Diptych</title>
 
     <link rel="icon" type="image/svg+xml" href="voyager-images/fav-2.svg">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="diptych.css">
     <link rel="stylesheet" href="controls.css">
 </head>
 <body>
@@ -14,7 +14,8 @@
         <button id="open-statement" aria-label="Read the Voyager statement"><img src="voyager-images/pulsar.svg" alt="" class="pulsar-icon" /></button>
     </div>
     <div class="container">
-        <img id="voyager-image" tabindex="0" role="button" aria-label="Show another image" alt="Voyager Image" />
+        <img id="voyager-image-1" class="voyager-image" alt="Voyager Image 1" />
+        <img id="voyager-image-2" class="voyager-image" alt="Voyager Image 2" />
     </div>
     <!-- Hidden audio element for background music -->
     <audio id="background-music" preload="auto"></audio>
@@ -47,6 +48,6 @@
     <script src="frames.js"></script>
     <script src="justification.js"></script>
     <script src="player.js"></script>
-    <script src="script.js"></script>
+    <script src="diptych.js"></script>
 </body>
 </html>

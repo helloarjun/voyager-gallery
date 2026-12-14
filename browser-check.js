@@ -8,7 +8,7 @@ async function checkView(browser, view, viewport) {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(pathToFileURL(resolve('docs', view)).href);
-    const count = view === 'index.html' ? 1 : 2;
+    const count = view === 'single.html' ? 1 : 2;
     const pictures = page.locator('.container img');
     const waitForPictures = () => page.waitForFunction(n => {
         const photos = [...document.querySelectorAll('.container img')];
@@ -30,7 +30,8 @@ async function checkView(browser, view, viewport) {
     }
 
     await pictures.first().click();
-    await page.waitForFunction(old => document.querySelector('.container img').src !== old, before[0]);
+    await page.waitForFunction(old =>
+        [...document.querySelectorAll('.container img')].every((img, i) => img.src !== old[i]), before);
     await waitForPictures();
     await page.waitForFunction(() => !document.querySelector('audio').paused
         && document.querySelector('audio').currentTime > 0, null, { timeout: 8000 });
@@ -52,7 +53,7 @@ async function main() {
     const browser = await chromium.launch({ channel: 'chrome' });
     try {
         for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
-            for (const view of ['index.html', 'diptych.html']) {
+            for (const view of ['index.html', 'single.html']) {
                 await checkView(browser, view, viewport);
             }
         }

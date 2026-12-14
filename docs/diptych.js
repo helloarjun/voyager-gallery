@@ -36,7 +36,7 @@ function getRandomPositions() {
     const bottomPadding = Math.min(100, viewportHeight * 0.2);
     const availableWidth = viewportWidth - 2 * sideMargin;
     const availableHeight = viewportHeight - topPadding - bottomPadding;
-    const estimatedWidth = Math.min(640, (availableWidth - 20) / 2, availableHeight * 4 / 3);
+    const estimatedWidth = Math.min(640, viewportWidth * 0.45, availableHeight * 4 / 3);
     const estimatedHeight = estimatedWidth * 3 / 4;
 
     let positions = [];
