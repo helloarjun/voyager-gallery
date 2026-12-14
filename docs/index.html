@@ -1,37 +1,52 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en-US">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <title>Voyager Golden Record</title>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="frames.js"></script>
-  <script defer src="script.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voyager Images</title>
+
+    <link rel="icon" type="image/svg+xml" href="voyager-images/fav-2.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="controls.css">
 </head>
 <body>
-  <main>
-    <header>
-      <h1>Voyager Golden Record</h1>
-      <a href="https://science.nasa.gov/gallery/images-on-the-golden-record/">NASA gallery ↗</a>
-    </header>
-    <figure>
-      <button id="advance" aria-label="Show next image">
-        <img id="voyager-image" src="images/011.png" width="512" height="384" alt="Jupiter’s cloud bands and Great Red Spot">
-      </button>
-      <figcaption>
-        <div aria-live="polite" aria-atomic="true">
-          <span id="counter">01 / 07</span>
-          <span id="title">Jupiter</span>
+    <div class="pulsar-container">
+        <button id="open-statement" aria-label="Read the Voyager statement"><img src="voyager-images/pulsar.svg" alt="" class="pulsar-icon" /></button>
+    </div>
+    <div class="container">
+        <img id="voyager-image" tabindex="0" role="button" aria-label="Show another image" alt="Voyager Image" />
+    </div>
+    <!-- Hidden audio element for background music -->
+    <audio id="background-music" preload="auto"></audio>
+    <!-- Music control button at center bottom -->
+    <button id="music-control" class="music-control" aria-label="Play music">
+        <img src="voyager-images/record.svg" alt="" class="music-control-icon" />
+    </button>
+
+    <!-- Statement overlay -->
+    <div id="statement-overlay" class="statement-overlay" role="dialog" aria-modal="true" aria-label="Voyager statement" inert>
+        <div class="pulsar-container-overlay">
+            <button id="close-statement" aria-label="Close statement"><img src="voyager-images/pulsar.svg" alt="" class="pulsar-icon-overlay" /></button>
         </div>
-        <a id="source" href="https://commons.wikimedia.org/wiki/File:Voyager_Golden_Record_011._Jupiter.png">NASA · Image source ↗</a>
-      </figcaption>
-    </figure>
-    <nav aria-label="Gallery">
-      <button id="previous" aria-label="Previous image">←</button>
-      <button id="random">Shuffle</button>
-      <button id="next" aria-label="Next image">→</button>
-    </nav>
-  </main>
+        <div class="statement-content">
+            <p class="statement-main">
+                STATEMENT  This Voyager spacecraft was constructed by the United States of America. We are a community of 240 million human beings among the more than 4 billion who inhabit the planet Earth. We human beings are still divided into nation states, but these states are rapidly becoming a single global civilization. We cast this message into the cosmos. It is likely to survive a billion years into our future, when our civilization is profoundly altered and the surface of the Earth may be vastly changed. Of the 200 billion stars in the Milky Way galaxy, some -- perhaps many -- may have inhabited planets and spacefaring civilizations.
+            </p>
+            <p class="statement-main">
+                If one such civilization intercepts Voyager and can understand these recorded contents, here is our message:
+            </p>
+            <blockquote class="statement-quote">
+                This is a present from a small distant world, a token of our sounds, our science, our images, our music, our thoughts and our feelings. We are attempting to survive our time so we may live into yours. We hope someday, having solved the problems we face, to join a community of galactic civilizations. This record represents our hope and our determination, and our good will in a vast and awesome universe.
+            </blockquote>
+            <p class="statement-footer">
+                Jimmy Carter, 1977 · <a href="https://github.com/helloarjun/voyager-gallery/blob/gh-pages/SOURCES.md">Image and music credits</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="frames.js"></script>
+    <script src="justification.js"></script>
+    <script src="player.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

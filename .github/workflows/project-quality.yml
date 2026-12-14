@@ -42,8 +42,23 @@
           }
         },
         {
+          "name": "Install browser test driver",
+          "run": "python3 .quality/check.py --setup"
+        },
+        {
           "name": "Run project checks",
           "run": "python3 .quality/check.py"
+        },
+        {
+          "name": "Save gallery screenshots",
+          "uses": "actions/upload-artifact@v4",
+          "if": "always()",
+          "with": {
+            "name": "viewer",
+            "path": "*.png",
+            "if-no-files-found": "ignore",
+            "retention-days": 3
+          }
         }
       ]
     }

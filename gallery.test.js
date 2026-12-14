@@ -3,62 +3,77 @@ const { readFileSync, readdirSync } = require('node:fs');
 const { test } = require('node:test');
 const vm = require('node:vm');
 
-function openGallery() {
-  const elements = {};
-  const html = readFileSync('docs/index.html', 'utf8');
-  for (const [, id] of html.matchAll(/id="([^"]+)"/g)) {
-    elements[id] = { addEventListener(name, handler) { this[name] = handler; } };
-  }
-  const document = {
-    getElementById: id => elements[id],
-    addEventListener(name, handler) { this[name] = handler; },
-  };
-  const context = vm.createContext({ document });
-  for (const [, file] of html.matchAll(/<script defer src="([^"]+)"/g)) {
-    vm.runInContext(readFileSync('docs/' + file, 'utf8'), context);
-  }
-  return { elements, document };
-}
+const read = file => readFileSync('docs/' + file, 'utf8');
+const frames = vm.runInNewContext(read('frames.js') + '\nframes');
 
-test('each frame has a local PNG and a matching source link', () => {
-  const { elements } = openGallery();
-  const credits = readFileSync('SOURCES.md', 'utf8');
-  const seen = new Set();
-  for (let i = 0; i < 7; i++) {
-    const image = elements['voyager-image'];
-    const file = image.src;
-    assert.match(file, /^images\/(009|010|011|012|013|111|112)\.png$/);
-    assert.ok(image.alt && elements.title.textContent);
-    assert.ok(credits.includes(elements.source.href));
-    assert.ok(elements.source.href.includes('Record_' + file.slice(7, 10) + '.'));
-    const png = readFileSync('docs/' + file);
-    assert.equal(png.subarray(1, 4).toString(), 'PNG');
-    assert.equal(png.readUInt32BE(16), 512);
-    assert.equal(png.readUInt32BE(20), 384);
-    seen.add(file.slice(7));
-    elements.advance.click();
-  }
-  assert.equal(seen.size, 7);
-  assert.deepEqual([...seen].sort(), readdirSync('docs/images').sort());
-  assert.equal(elements.counter.textContent, '01 / 07');
+test('both views use the original icons and local player, with no gallery toolbar', () => {
+    for (const page of ['index.html', 'diptych.html']) {
+        const html = read(page);
+        for (const asset of ['pulsar.svg', 'record.svg', 'player.js', 'frames.js']) {
+            assert.ok(html.includes(asset));
+        }
+        assert.match(html, /This is a present from a small distant world/);
+        assert.doesNotMatch(html, /<nav|<figcaption|netlify\.app/);
+        for (const [, path] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+            if (!path.startsWith('https:')) assert.ok(readFileSync('docs/' + path).length);
+        }
+    }
+    for (const file of ['bach.mp3', 'beethoven.mp3']) {
+        assert.ok(readFileSync('docs/golden-record/' + file).length > 1000000);
+    }
 });
 
-test('arrows and buttons wrap in both directions', () => {
-  const { elements, document } = openGallery();
-  elements.previous.click();
-  assert.equal(elements.counter.textContent, '07 / 07');
-  document.keydown({ key: 'ArrowRight' });
-  assert.equal(elements.counter.textContent, '01 / 07');
-  document.keydown({ key: 'ArrowLeft' });
-  elements.next.click();
-  assert.equal(elements.title.textContent, 'Jupiter');
+test('only the seven credited images are bundled', () => {
+    const credits = readFileSync('SOURCES.md', 'utf8');
+    const files = new Set();
+    for (const { file, alt, source } of frames) {
+        assert.match(file, /^images\/(009|010|011|012|013|111|112)\.png$/);
+        assert.ok(alt && credits.includes(source));
+        assert.ok(source.includes('Record_' + file.slice(7, 10) + '.'));
+        const png = readFileSync('docs/' + file);
+        assert.equal(png.subarray(1, 4).toString(), 'PNG');
+        assert.equal(png.readUInt32BE(16), 512);
+        assert.equal(png.readUInt32BE(20), 384);
+        files.add(file.slice(7));
+    }
+    assert.equal(files.size, 7);
+    assert.deepEqual([...files].sort(), readdirSync('docs/images').sort());
 });
 
-test('shuffle never repeats the visible frame', () => {
-  const { elements } = openGallery();
-  for (let i = 0; i < 100; i++) {
-    const before = elements['voyager-image'].src;
-    elements.random.click();
-    assert.notEqual(elements['voyager-image'].src, before);
-  }
+test('a click changes the frame without an immediate repeat', () => {
+    let click;
+    let previous;
+    const image = { addEventListener(name, fn) { if (name === 'click') click = fn; } };
+    vm.runInNewContext(read('script.js'), {
+        images: frames,
+        document: { getElementById: () => image },
+        fadeTo(elements, [index]) {
+            assert.ok(frames[index]);
+            assert.notEqual(index, previous);
+            previous = index;
+        },
+    });
+    for (let i = 0; i < 100; i++) click();
+});
+
+test('diptychs use distinct images with non-overlapping desktop positions', () => {
+    const context = vm.createContext({
+        images: frames, window: { addEventListener() {} },
+        document: { querySelectorAll: () => [], querySelector: () => ({ addEventListener() {} }) },
+        fadeTo() {},
+    });
+    vm.runInContext(read('diptych.js'), context);
+    for (const [w, h] of [[769, 500], [1024, 768], [1440, 900], [2500, 1440]]) {
+        Object.assign(context.window, { innerWidth: w, innerHeight: h });
+        for (let i = 0; i < 30; i++) {
+            const [first, second] = context.getTwoRandomImageIndices();
+            assert.notEqual(first, second);
+            const { positions: [a, b], width } = context.getRandomPositions();
+            assert.ok(Math.abs(a.x - b.x) >= width || Math.abs(a.y - b.y) >= width * 0.75);
+            for (const p of [a, b]) {
+                assert.ok(p.x >= 0 && p.x + width <= w);
+                assert.ok(p.y >= 0 && p.y + width * 0.75 <= h);
+            }
+        }
+    }
 });

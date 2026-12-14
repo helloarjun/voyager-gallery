@@ -1,0 +1,36 @@
+button {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    color: inherit;
+}
+
+.pulsar-container {
+    z-index: 100;
+    pointer-events: none;
+}
+
+#open-statement {
+    pointer-events: auto;
+}
+
+.statement-footer a {
+    color: inherit;
+}
+
+#voyager-image, .voyager-image {
+    object-fit: contain;
+    opacity: 0;
+}
+
+@media (max-width: 768px) {
+    .voyager-image {
+        max-height: calc((100svh - 240px) / 2);
+        flex-shrink: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #voyager-image, .voyager-image, .statement-overlay { transition: none; }
+    .music-control-icon.playing { animation: none; }
+}

@@ -1,0 +1,270 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.pulsar-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 20px 0;
+    position: absolute;
+    top: 0;
+    z-index: 100;
+}
+
+.pulsar-icon {
+    width: 80px;
+    height: auto;
+    display: block;
+    cursor: pointer;
+}
+
+.pulsar-container-overlay {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    z-index: 201;
+}
+
+.pulsar-icon-overlay {
+    width: 80px;
+    height: auto;
+    display: block;
+    cursor: pointer;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+.voyager-image {
+    max-width: 700px;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    cursor: pointer;
+    display: block;
+    transition: opacity 200ms ease-out;
+    position: absolute;
+}
+
+.voyager-image:hover {
+    opacity: 0.9;
+}
+
+/* Music control at center bottom */
+.music-control {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-control-icon {
+    width: 60px;
+    height: auto;
+    display: block;
+    transition: opacity 200ms ease;
+}
+
+/* Spinning animation for when music is playing */
+/* 16⅔ RPM = 3.6 seconds per revolution (Golden Record playback speed) */
+.music-control-icon.playing {
+    animation: spin 3.6s linear infinite;
+}
+
+.music-control-icon.playing.paused {
+    animation-play-state: paused;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .music-control-icon:hover {
+        opacity: 0.7;
+    }
+}
+
+/* Statement overlay */
+.statement-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 200ms ease-out, visibility 200ms ease-out;
+    cursor: pointer;
+    overflow-y: auto;
+}
+
+.statement-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.statement-content {
+    max-width: 600px;
+    padding: 40px;
+    padding-top: calc(80px + 20px + 16px); /* pulsar height + pulsar top padding + 16px gap */
+    color: white;
+    text-align: left;
+    cursor: default;
+    font-family: 'Courier', 'Courier New', monospace;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+}
+
+.statement-main {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+    font-family: 'Courier', 'Courier New', monospace;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    -moz-hyphens: auto;
+    -ms-hyphens: auto;
+}
+
+.statement-quote {
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 20px 0 40px 0;
+    padding: 0 24px;
+    border: none;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    -moz-hyphens: auto;
+    -ms-hyphens: auto;
+    max-width: 100%;
+    font-style: normal;
+    font-family: 'Courier', 'Courier New', monospace;
+}
+
+.statement-footer {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.5;
+    position: fixed;
+    bottom: 20px;
+    left: 40px;
+    right: 40px;
+    text-align: center;
+    font-family: 'Courier', 'Courier New', monospace;
+}
+
+/* Mobile/narrow screen adjustments */
+@media (max-width: 768px) {
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 120px 20px 100px; /* Top padding for pulsar, bottom for music control */
+        gap: 20px;
+    }
+
+    .voyager-image {
+        position: relative !important;
+        left: auto !important;
+        top: auto !important;
+        max-width: calc(100% - 40px);
+    }
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 640px) {
+    .voyager-image {
+        max-width: calc(100% - 40px);
+    }
+
+    .pulsar-container-overlay {
+        position: fixed;
+        top: 20px;
+    }
+
+    .statement-content {
+        padding: 20px;
+        padding-top: calc(80px + 20px + 24px); /* pulsar height + pulsar top + extra gap for mobile */
+        padding-bottom: 60px; /* Extra space for fixed footer */
+        max-width: 100%;
+        justify-content: center; /* Center the quote vertically */
+    }
+
+    /* Hide the main statement paragraphs on mobile, only show blockquote */
+    .statement-main {
+        display: none;
+    }
+
+    .statement-quote {
+        font-size: 12px;
+        line-height: 1.6;
+        padding: 0 16px;
+        margin: 0; /* Remove margins since it's the only content */
+    }
+
+    .statement-footer {
+        font-size: 10px;
+        left: 20px;
+        right: 20px;
+        bottom: 10px;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 375px) {
+    .statement-content {
+        padding: 16px;
+        padding-top: calc(80px + 20px + 20px);
+        padding-bottom: 60px;
+    }
+
+    .statement-quote {
+        font-size: 11px;
+        line-height: 1.5;
+        padding: 0 12px;
+    }
+}

@@ -1,20 +1,16 @@
-# Voyager Golden Record
+# Voyager
 
-[Open the gallery](https://helloarjun.github.io/voyager-gallery/)
+[Open Voyager](https://helloarjun.github.io/voyager-gallery/) · [Open the diptych](https://helloarjun.github.io/voyager-gallery/diptych.html)
 
-Seven photographs selected from the Voyager Golden Record. Click a picture
-to advance, use the arrow keys to move in either direction, or choose Shuffle.
+Click an image to see another. The pulsar opens the message sent with the
+Voyager spacecraft. The record starts and pauses the music.
 
-![Jupiter on the Voyager Golden Record, credited to NASA](docs/images/011.png)
+This edition uses seven pictures from the Golden Record and different
+performances of two pieces from its track list. See [credits](SOURCES.md).
 
-Open `docs/index.html` to view the gallery locally. It has no build step or
-external dependencies. Run `node --test` to check navigation and image credits.
-
-## Credits
-
-Photographs by NASA. [Image sources](SOURCES.md) lists each frame in NASA’s
-catalog and the Wikimedia Commons file used here. This independent gallery
-has no affiliation with NASA.
+Open `docs/index.html` or `docs/diptych.html` locally. Neither page needs a
+build step. Run `npm test` for the quick tests. GitHub Actions also exercises
+both views in Chrome at desktop and mobile sizes.
 
 Adapted from Arjun Sanya’s Voyager project, which included contributions
-from Claude. Codex helped prepare this seven-image edition and its tests.
+from Claude. Codex helped prepare this public edition and its tests.
