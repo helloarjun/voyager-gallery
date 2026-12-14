@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Voyager Golden Record</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="frames.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Voyager Golden Record</h1>
+      <a href="https://science.nasa.gov/gallery/images-on-the-golden-record/">NASA gallery ↗</a>
+    </header>
+    <figure>
+      <button id="advance" aria-label="Show next image">
+        <img id="voyager-image" src="images/011.png" width="512" height="384" alt="Jupiter’s cloud bands and Great Red Spot">
+      </button>
+      <figcaption>
+        <div aria-live="polite" aria-atomic="true">
+          <span id="counter">01 / 07</span>
+          <span id="title">Jupiter</span>
+        </div>
+        <a id="source" href="https://commons.wikimedia.org/wiki/File:Voyager_Golden_Record_011._Jupiter.png">NASA · Image source ↗</a>
+      </figcaption>
+    </figure>
+    <nav aria-label="Gallery">
+      <button id="previous" aria-label="Previous image">←</button>
+      <button id="random">Shuffle</button>
+      <button id="next" aria-label="Next image">→</button>
+    </nav>
+  </main>
+</body>
+</html>

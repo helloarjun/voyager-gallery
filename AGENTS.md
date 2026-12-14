@@ -1,0 +1,1 @@
+Run `python3 .quality/check.py --quick` before pushing and `python3 .quality/check.py` before review. See [.quality/README.md](.quality/README.md). Keep the static gallery in docs. Verify image credits before changing the selection.

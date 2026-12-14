@@ -1,0 +1,19 @@
+{
+  "base_branch": "main",
+  "runner": "ubuntu-latest",
+  "runtimes": {
+    "node": "24"
+  },
+  "setup": [],
+  "checks": [
+    {
+      "name": "Check gallery scripts",
+      "run": "node --check docs/frames.js && node --check docs/script.js"
+    },
+    {
+      "name": "Check gallery navigation, sources and images",
+      "run": "node --test"
+    }
+  ],
+  "timeout_seconds": 900
+}
