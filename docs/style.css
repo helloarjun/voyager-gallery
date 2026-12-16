@@ -1,0 +1,370 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.pulsar-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 20px 0;
+    position: absolute;
+    top: 0;
+}
+
+.pulsar-icon {
+    width: 80px;
+    height: auto;
+    display: block;
+}
+
+.pulsar-container-overlay {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    z-index: 201;
+}
+
+.pulsar-icon-overlay {
+    width: 80px;
+    height: auto;
+    display: block;
+    cursor: pointer;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+}
+
+#voyager-image {
+    max-width: 700px;
+    max-height: 90vh;
+    width: auto;
+    height: auto;
+    cursor: pointer;
+    display: block;
+    transition: opacity 200ms ease;
+}
+
+#voyager-image:hover {
+    opacity: 0.9;
+}
+
+/* Music control at center bottom */
+.music-control {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    cursor: pointer;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.music-control-icon {
+    width: 60px;
+    height: auto;
+    display: block;
+    transition: opacity 200ms ease;
+}
+
+/* Spinning animation for when music is playing */
+.music-control-icon.playing {
+    animation: spin 8s linear infinite;
+}
+
+.music-control-icon.playing.paused {
+    animation-play-state: paused;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .music-control-icon:hover {
+        opacity: 0.7;
+    }
+}
+
+/* Statement overlay */
+.statement-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 200ms ease, visibility 200ms ease;
+    cursor: pointer;
+    overflow-y: auto;
+}
+
+.statement-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.statement-content {
+    max-width: 600px;
+    padding: 40px;
+    padding-top: calc(80px + 20px + 16px); /* pulsar height + pulsar top padding + 16px gap */
+    color: white;
+    text-align: left;
+    cursor: default;
+    font-family: 'Courier', 'Courier New', monospace;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+}
+
+.statement-main {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 16px;
+    font-family: 'Courier', 'Courier New', monospace;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    -moz-hyphens: auto;
+    -ms-hyphens: auto;
+}
+
+.statement-quote {
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 20px 0 40px 0;
+    padding: 0 24px;
+    border: none;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    -moz-hyphens: auto;
+    -ms-hyphens: auto;
+    max-width: 100%;
+    font-style: normal;
+    font-family: 'Courier', 'Courier New', monospace;
+}
+
+.statement-footer {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.5;
+    position: fixed;
+    bottom: 20px;
+    left: 40px;
+    right: 40px;
+    text-align: center;
+    font-family: 'Courier', 'Courier New', monospace;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 640px) {
+    #voyager-image {
+        max-width: calc(100% - 40px);
+    }
+
+    .pulsar-container-overlay {
+        position: fixed;
+        top: 20px;
+    }
+
+    .statement-content {
+        padding: 20px;
+        padding-top: calc(80px + 20px + 24px); /* pulsar height + pulsar top + extra gap for mobile */
+        padding-bottom: 60px; /* Extra space for fixed footer */
+        max-width: 100%;
+        justify-content: center; /* Center the quote vertically */
+    }
+
+    /* Hide the main statement paragraphs on mobile, only show blockquote */
+    .statement-main {
+        display: none;
+    }
+
+    .statement-quote {
+        font-size: 12px;
+        line-height: 1.6;
+        padding: 0 16px;
+        margin: 0; /* Remove margins since it's the only content */
+    }
+
+    .statement-footer {
+        font-size: 10px;
+        left: 20px;
+        right: 20px;
+        bottom: 10px;
+    }
+}
+
+/* Extra small screens */
+@media (max-width: 375px) {
+    .statement-content {
+        padding: 16px;
+        padding-top: calc(80px + 20px + 20px);
+        padding-bottom: 60px;
+    }
+
+    .statement-quote {
+        font-size: 11px;
+        line-height: 1.5;
+        padding: 0 12px;
+    }
+}
+
+/* Landscape mobile view optimizations */
+@media (max-height: 500px) and (orientation: landscape) {
+    /* Reduce pulsar icon size to save vertical space */
+    .pulsar-icon {
+        width: 50px;
+    }
+
+    .pulsar-icon-overlay {
+        width: 50px;
+    }
+
+    .pulsar-container {
+        padding: 10px 0;
+    }
+
+    .pulsar-container-overlay {
+        top: 10px;
+    }
+
+    /* Adjust voyager image to fit landscape better */
+    #voyager-image {
+        max-height: 75vh;
+        max-width: 85vw;
+    }
+
+    /* Reduce music control size and position */
+    .music-control {
+        bottom: 15px;
+    }
+
+    .music-control-icon {
+        width: 40px;
+    }
+
+    /* Optimize statement overlay for landscape */
+    .statement-content {
+        padding: 15px 30px;
+        padding-top: calc(50px + 10px + 15px); /* Adjusted for smaller pulsar */
+        padding-bottom: 50px;
+        max-width: 90%;
+    }
+
+    .statement-main {
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 12px;
+    }
+
+    .statement-quote {
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 15px 0 30px 0;
+        padding: 0 20px;
+    }
+
+    .statement-footer {
+        font-size: 10px;
+        left: 30px;
+        right: 30px;
+        bottom: 10px;
+    }
+}
+
+/* Extra compact landscape for very short screens */
+@media (max-height: 400px) and (orientation: landscape) {
+    .pulsar-icon {
+        width: 40px;
+    }
+
+    .pulsar-icon-overlay {
+        width: 40px;
+    }
+
+    .pulsar-container {
+        padding: 5px 0;
+    }
+
+    .pulsar-container-overlay {
+        top: 5px;
+    }
+
+    #voyager-image {
+        max-height: 70vh;
+    }
+
+    .music-control {
+        bottom: 10px;
+    }
+
+    .music-control-icon {
+        width: 35px;
+    }
+
+    .statement-content {
+        padding: 10px 25px;
+        padding-top: calc(40px + 5px + 10px);
+        padding-bottom: 40px;
+    }
+
+    .statement-main {
+        font-size: 12px;
+        line-height: 1.5;
+        margin-bottom: 10px;
+        display: none; /* Hide on very short landscape screens */
+    }
+
+    .statement-quote {
+        font-size: 12px;
+        line-height: 1.5;
+        margin: 0;
+        padding: 0 16px;
+    }
+
+    .statement-footer {
+        font-size: 9px;
+        left: 25px;
+        right: 25px;
+        bottom: 8px;
+    }
+}

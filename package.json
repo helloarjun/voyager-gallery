@@ -1,0 +1,11 @@
+{
+  "name": "voyager-gallery",
+  "private": true,
+  "scripts": {
+    "test": "node --test gallery.test.js",
+    "test:browser": "node browser-check.js"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "base_branch": "main",
+  "runner": "ubuntu-latest",
+  "runtimes": {
+    "node": "24"
+  },
+  "setup": [
+    {
+      "name": "Install browser test driver",
+      "run": "npm ci --ignore-scripts"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Check scripts",
+      "run": "for file in docs/*.js browser-check.js gallery.test.js; do node --check \"$file\"; done"
+    },
+    {
+      "name": "Check image selection, credits and layouts",
+      "run": "npm test"
+    },
+    {
+      "name": "Test both views in Chrome on desktop and mobile",
+      "run": "npm run test:browser",
+      "slow": true
+    }
+  ],
+  "timeout_seconds": 900
+}
